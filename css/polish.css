@@ -689,3 +689,19 @@ html.reveal-on body #day .day-card.in .dc-list li:nth-child(3)::after { transiti
 html.reveal-on body #day .day-card.in .dc-list li:nth-child(3) > span { transition-delay: calc(var(--b) + 1.30s) !important; }
 html.reveal-on body #day .day-card.in .dc-list li:nth-child(3)::before { transition-delay: calc(var(--b) + 1.55s) !important; }
 }
+
+/* 12/22 PC: 돌봄 사진 두 장을 다른 구역 사진 크기(3칸 중 2칸)로 줄이고, 오른쪽 칸에 '함께하는 사람들' 배치. 휴대폰은 그대로 */
+@media (min-width: 1024px) {
+  html body #care > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+  html body #care > .wrap > * { grid-column: 1 / -1; min-width: 0; }
+  html body #care > .wrap > .care-photos { grid-column: 1 / span 2; }
+  html body #care > .wrap > .team-box { grid-column: 3; align-self: center; margin: 24px 0 0 !important; padding-left: 28px !important; }
+  html body #care .team-box::before { display: none !important; }
+  html body #care .team-box .team-lead { font-size: clamp(15.5px, 1.5vw, 20px) !important; }
+  html body #care .team-box .team-lead .ln { display: block; white-space: nowrap; }
+}
+
+/* 12/22 저녁·주말 상담 휴대폰 번호 (첫 화면·걱정 구역·마무리) */
+html body .call-any { display: flex; width: fit-content; flex-wrap: wrap; align-items: center; column-gap: 10px; min-height: 44px; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--ink); text-decoration: none; }
+html body .call-any b { font-family: inherit !important; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 4px; }
+html body .call-any.on-dark { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
