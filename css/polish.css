@@ -703,7 +703,7 @@ html.reveal-on body #day .day-card.in .dc-list li:nth-child(3)::before { transit
 
 /* 12/22 저녁·주말 상담 휴대폰 번호 (첫 화면·걱정 구역·마무리) */
 html body .call-any { display: flex; width: fit-content; flex-wrap: wrap; align-items: center; column-gap: 10px; min-height: 44px; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--ink); text-decoration: none; }
-html body .call-any b { font-family: inherit !important; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 4px; }
+html body .call-any b { font-family: inherit !important; font-size: inherit !important; font-weight: 400 !important; letter-spacing: .01em !important; font-variant-numeric: tabular-nums; text-decoration: none; }
 html body .call-any.on-dark { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
 
 /* 12/22 PC: 돌봄 사진 설명을 사진 안 아래쪽에 (휴대폰은 사진 밑 그대로) */
@@ -720,4 +720,4 @@ html body .hero .call-any { margin-top: 2px; min-height: 36px; }
 /* 12/22 첫 화면: 휴대폰 번호 줄의 양끝을 전화 상담 버튼 양끝에 맞춤 (버튼보다 넓어지지 않음) */
 html body .hero .hero-call { display: grid; grid-template-columns: max-content; width: max-content; max-width: 100%; }
 html body .hero .hero-call .call-any { width: 0; min-width: 100%; box-sizing: border-box; flex-wrap: nowrap; justify-content: space-between; column-gap: 6px; font-size: 14px; letter-spacing: -.01em; white-space: nowrap; }
-html body .hero .hero-call .call-any b { font-size: 15.5px; letter-spacing: 0; }
+html body .hero .hero-call .call-any b { font-size: 15px !important; letter-spacing: .01em; }

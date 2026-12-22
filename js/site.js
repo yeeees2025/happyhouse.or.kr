@@ -99,7 +99,9 @@
           (wideIO ? dayLists : [en.target]).forEach(l => { l.closest('.day-card').classList.add('in'); dio.unobserve(l); });
         });
       }, wideIO ? { rootMargin: '0px 0px -15% 0px', threshold: 0.3 } : { rootMargin: '0px 0px -30% 0px', threshold: 0.5 });
-      dayLists.forEach(l => dio.observe(l));
+      // 카카오톡 메뉴 등에서 #day 링크로 바로 들어오면 스크롤을 기다리지 않고 일정을 보여 줌
+      if (location.hash === '#day') dayLists.forEach(l => l.closest('.day-card').classList.add('in'));
+      else dayLists.forEach(l => dio.observe(l));
     }
 
 
