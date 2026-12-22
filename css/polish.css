@@ -716,3 +716,8 @@ html body .call-any.on-dark { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.55
 
 /* 12/22 첫 화면: 휴대폰 번호 줄을 전화 상담 버튼에 가깝게 */
 html body .hero .call-any { margin-top: 2px; min-height: 36px; }
+
+/* 12/22 첫 화면: 휴대폰 번호 줄의 양끝을 전화 상담 버튼 양끝에 맞춤 (버튼보다 넓어지지 않음) */
+html body .hero .hero-call { display: grid; grid-template-columns: max-content; width: max-content; max-width: 100%; }
+html body .hero .hero-call .call-any { width: 0; min-width: 100%; box-sizing: border-box; flex-wrap: nowrap; justify-content: space-between; column-gap: 6px; font-size: 14px; letter-spacing: -.01em; white-space: nowrap; }
+html body .hero .hero-call .call-any b { font-size: 15.5px; letter-spacing: 0; }
