@@ -705,3 +705,14 @@ html.reveal-on body #day .day-card.in .dc-list li:nth-child(3)::before { transit
 html body .call-any { display: flex; width: fit-content; flex-wrap: wrap; align-items: center; column-gap: 10px; min-height: 44px; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--ink); text-decoration: none; }
 html body .call-any b { font-family: inherit !important; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 4px; }
 html body .call-any.on-dark { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+
+/* 12/22 PC: 돌봄 사진 설명을 사진 안 아래쪽에 (휴대폰은 사진 밑 그대로) */
+@media (min-width: 861px) {
+  html body #care .care-photos figure { position: relative !important; overflow: hidden !important; border-radius: 6px !important; }
+  html body #care .care-photos .dc-cap { position: absolute !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; margin: 0 !important; padding: 56px 18px 16px !important; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.45) 45%, rgba(0,0,0,0)) !important; pointer-events: none; }
+  html body #care .care-photos .dc-cap h3, html body #care .care-photos .dc-cap .c1, html body #care .care-photos .dc-cap .c2 { color: #fff !important; font-weight: 600 !important; }
+  html body #care .care-photos .dc-cap h3 { font-size: 17px !important; }
+}
+
+/* 12/22 첫 화면: 휴대폰 번호 줄을 전화 상담 버튼에 가깝게 */
+html body .hero .call-any { margin-top: 2px; min-height: 36px; }
