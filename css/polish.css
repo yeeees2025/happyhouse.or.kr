@@ -810,7 +810,7 @@ html body #cost .cost-rates li:not(.rate-main) { background: transparent !import
   html body #cost .cost-rates ul { border-top: 0 !important; }
   html body #cost .cost-rates li.rate-main { margin: 0 -12px; padding: 18px 12px !important; border-bottom: 0 !important; border-radius: 6px !important; }
 }
-html body #cost .cost-rates .rate-tag { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 4px; background: #5E5752; color: #fff; font-size: 12px; font-style: normal; font-weight: 500; line-height: 20px; letter-spacing: 0; vertical-align: 1px; white-space: nowrap; }
+html body #cost .cost-rates .rate-tag { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 4px; background: #ebe2cf; color: #6f5c36; font-size: 12px; font-style: normal; font-weight: 500; line-height: 20px; letter-spacing: 0; vertical-align: 1px; white-space: nowrap; }
 @media (min-width: 861px) {
   html body #cost .cost-rates li.rate-main { position: relative; }
   html body #cost .cost-rates .rate-tag { position: absolute; top: -11px; left: 14px; margin: 0; line-height: 22px; }
