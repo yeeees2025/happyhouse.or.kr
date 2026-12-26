@@ -798,3 +798,9 @@ html body .hero .hero-call .call-any b { font-size: 14px !important; }
 html body #family .fam-blog { order: 9; display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; width: 100%; height: 52px; margin: 12px 0 0; border: 1px solid #dcd8d0; border-radius: 4px; background: #fff; font-size: 16px; font-weight: 600; line-height: 1; color: var(--ink); text-decoration: none; }
 html body #family .fam-blog:hover { background: var(--ivory); }
 @media (max-width: 860px) { html body #family .fam-blog { height: 48px; font-size: 15px; } }
+
+/* 비용: 대부분의 어르신이 해당하는 감경 8%를 맨 앞에 두고 글자로만 강조 */
+html body #cost .cost-rates li.rate-main > span { font-weight: 600 !important; color: var(--ink) !important; }
+html body #cost .cost-rates li.rate-main > span em { font-weight: 600 !important; color: var(--gold-text) !important; }
+html body #cost .cost-rates li:not(.rate-main) > b { color: #6b6866 !important; }
+html body #cost .cost-table thead th:nth-child(2), html body #cost .cost-table td:nth-child(2) { font-weight: 600 !important; color: var(--ink) !important; }
