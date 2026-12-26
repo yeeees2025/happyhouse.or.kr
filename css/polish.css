@@ -816,3 +816,17 @@ html body #cost .cost-rates .rate-tag { display: inline-block; margin-left: 6px;
   html body #cost .cost-rates .rate-tag { position: absolute; top: -11px; left: 14px; margin: 0; line-height: 22px; }
 }
 @media (min-width: 861px) { html body #cost .cost-rates ul { margin-top: 22px !important; } }
+
+/* 2026-12-26 좁은 휴대폰: 아래 전화 상담 버튼의 그림과 번호가 가장자리에 닿지 않게 */
+@media (max-width: 400px) {
+  html body .callbar .cb-call { gap: 7px !important; padding: 0 8px !important; }
+  html body .callbar .cb-call b { padding-left: 8px !important; letter-spacing: 0 !important; }
+  html body .callbar .cb-kakao { padding: 0 11px !important; }
+}
+@media (max-width: 374px) {
+  html body .callbar .cb-call span, html body .callbar .cb-kakao { font-size: 15px !important; }
+  html body .callbar .cb-call b { font-size: 14px !important; }
+}
+@media (max-width: 350px) {
+  html body .callbar .cb-call::before { display: none !important; }
+}
