@@ -143,6 +143,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="css/hanmadi.css?v=1">
 </head>
 <body>
 
@@ -477,6 +478,65 @@
   </div>
 </section>
 
+<section class="band bg-ivory" id="hanmadi" aria-labelledby="hmTitle" hidden>
+  <div class="wrap hm">
+    <p class="eyebrow">보호자 후기</p>
+    <h2 id="hmTitle"><span class="ph">보호자님이 직접</span> <span class="ph">남겨 주신 이야기입니다</span></h2>
+    <h2 id="hmTitle0" hidden><span class="ph">보호자님의 이야기를</span> <span class="ph">들려주세요</span></h2>
+    <ul class="hm-list" id="hmList" tabindex="0" aria-label="보호자 후기 목록"></ul>
+    <div class="hm-nav" id="hmNav">
+      <button type="button" id="hmPrev" aria-label="이전 후기">‹</button>
+      <span id="hmPos"></span>
+      <button type="button" id="hmNext" aria-label="다음 후기">›</button>
+      <button type="button" class="hm-play" id="hmPlay">멈추기</button>
+    </div>
+    <div class="hm-btns">
+      <button type="button" class="hm-line" id="hmWrite" aria-expanded="false" aria-controls="hmForm">후기 남기기</button>
+    </div>
+    <form class="hm-form" id="hmForm" novalidate hidden>
+      <h3>후기 남기기</h3>
+      <p class="hm-tip">로그인 없이 바로 쓰실 수 있습니다.</p>
+      <fieldset class="hm-stars" id="hmStars">
+        <legend>별점</legend>
+        <div>
+          <label><input type="radio" name="star" id="hmS1" value="1"><span aria-hidden="true">★</span><span class="sr">1점</span></label>
+          <label><input type="radio" name="star" id="hmS2" value="2"><span aria-hidden="true">★</span><span class="sr">2점</span></label>
+          <label><input type="radio" name="star" id="hmS3" value="3"><span aria-hidden="true">★</span><span class="sr">3점</span></label>
+          <label><input type="radio" name="star" id="hmS4" value="4"><span aria-hidden="true">★</span><span class="sr">4점</span></label>
+          <label><input type="radio" name="star" id="hmS5" value="5"><span aria-hidden="true">★</span><span class="sr">5점</span></label>
+        </div>
+      </fieldset>
+      <div class="hm-two">
+        <div><label for="hmRel">어르신과의 관계</label>
+        <select id="hmRel" name="rel"><option value="">골라 주세요</option><option>아들</option><option>딸</option><option value="가족">그 외 가족</option></select></div>
+        <div><label for="hmTerm">이용 기간</label>
+        <select id="hmTerm" name="term"><option value="">골라 주세요</option><option>3개월 미만</option><option>3개월~1년</option><option>1년~2년</option><option>2년 이상</option></select></div>
+      </div>
+      <fieldset class="hm-good">
+        <legend>좋았던 점 <small>안 고르셔도 됩니다</small></legend>
+        <div><label><input type="checkbox" name="good" id="hmG1" value="돌봄"><span>돌봄</span></label><label><input type="checkbox" name="good" id="hmG2" value="식사"><span>식사</span></label><label><input type="checkbox" name="good" id="hmG3" value="건강관리"><span>건강관리</span></label><label><input type="checkbox" name="good" id="hmG4" value="면회와 소식"><span>면회와 소식</span></label><label><input type="checkbox" name="good" id="hmG5" value="시설"><span>시설</span></label></div>
+      </fieldset>
+      <label for="hmName">보호자님 성함</label>
+      <input id="hmName" name="name" type="text" maxlength="20" autocomplete="name" aria-describedby="hmNameTip">
+      <p class="hm-tip hm-under" id="hmNameTip">홈페이지에는 김**처럼 성만 보입니다.</p>
+      <label for="hmText">후기</label>
+      <textarea id="hmText" name="text" rows="4" maxlength="500" aria-describedby="hmTextTip"></textarea>
+      <p class="hm-tip hm-under" id="hmTextTip">어르신 성함이나 병 이름은 쓰지 말아 주세요.</p>
+      <label class="hm-agree"><input type="checkbox" id="hmOpen"><span>홈페이지에 올려도 됩니다</span></label>
+      <label class="hm-agree"><input type="checkbox" id="hmAgree"><span>개인정보 수집에 동의합니다</span></label>
+      <details class="hm-priv"><summary>자세히 보기</summary><p>모으는 것: 성함, 관계, 이용 기간, 별점, 후기<br>쓰는 곳: 보호자 확인, 홈페이지 후기 게시<br>보관하는 곳: 구글 스프레드시트(미국 Google LLC)<br>보관: 후기를 내릴 때까지. 말씀하시면 바로 지웁니다.<br>동의하지 않으셔도 되지만 후기는 남기실 수 없습니다.</p></details>
+      <input class="hm-site" type="text" name="site" id="hmSite" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="hm-err" id="hmErr" role="alert" hidden></p>
+      <button type="submit">후기 남기기</button>
+    </form>
+    <div class="hm-form hm-done" id="hmDone" tabindex="-1" hidden>
+      <h3>고맙습니다</h3>
+      <p>보호자님이 맞는지 확인한 뒤 홈페이지에 올려 드리겠습니다.</p>
+      <button type="button" id="hmAgain">하나 더 쓰기</button>
+    </div>
+  </div>
+</section>
+
 <section class="band bg-white band-faq" id="faq" aria-labelledby="faqTitle">
   <div class="wrap">
     <div class="faq">
@@ -588,5 +648,6 @@
 
 <script src="js/site.js?v=1222"></script>
 <script src="js/track.js" defer></script>
+<script src="js/hanmadi.js?v=1" defer></script>
 </body>
 </html>
