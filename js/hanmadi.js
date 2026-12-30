@@ -1,7 +1,8 @@
 /* 보호자 후기: 구글 시트에서 확인된 후기만 받아 와 보여 주고, 새 후기를 보냄 */
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbwMeKj9lLs5e0qnwYUHlhFcqJtBwbicdJLLzIKCNVWelGddb1JvlwOGP-M5RK45FTfa/exec';
-  var SHOW_FROM = 3; // 확인된 후기가 이만큼 모이면 누구에게나 보임. 그 전에는 #write 링크로 온 분께만 보임
+  var OPEN = false; // 후기를 모두에게 보일지. 저절로 바뀌지 않음. 사용자가 열어 달라고 할 때만 true 로 바꿈
+                    // false 일 때: #write 로 온 분은 쓰는 칸만, #check 로 온 분은 올린 후기까지 봄
   var $ = function (i) { return document.getElementById(i); };
   var box = $('hanmadi'), form = $('hmForm'), done = $('hmDone'), err = $('hmErr'), list = $('hmList');
   var sendBtn = form.querySelector('[type=submit]');
@@ -111,19 +112,21 @@
       t.after(b);
     });
   };
-  var count = 0, byLink = false;
+  var count = 0, byLink = false, peek = false;
   var show = function () {
-    box.hidden = !(byLink || count >= SHOW_FROM);
-    list.hidden = !count;
-    $('hmTitle').hidden = !count; $('hmTitle0').hidden = !!count;
+    var cards = count > 0 && (OPEN || peek);
+    box.hidden = !(byLink || peek || cards);
+    list.hidden = !cards;
+    $('hmTitle').hidden = !cards; $('hmTitle0').hidden = cards;
     trim(); draw();
   };
-  var link = function () { if (location.hash === '#write') { byLink = true; show(); openForm(); } };
+  var link = function () { if (location.hash === '#write') { byLink = true; show(); openForm(); } else if (location.hash === '#check') { peek = true; show(); box.scrollIntoView({ behavior: 'instant' }); } };
   addEventListener('hashchange', link); addEventListener('load', link); show(); link();
 
   fetch(API).then(function (r) { return r.json(); }).then(function (r) {
     if (!r.ok) return;
     list.replaceChildren.apply(list, r.list.map(card)); count = r.list.length; show();
     if (byLink && document.activeElement === document.body) form.scrollIntoView({ behavior: 'instant' });
+    if (peek) box.scrollIntoView({ behavior: 'instant' });
   }).catch(function () {}); // 못 받아 오면 후기 칸만 안 보임
 })();
