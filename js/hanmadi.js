@@ -6,45 +6,59 @@
   var box = $('hanmadi'), form = $('hmForm'), done = $('hmDone'), err = $('hmErr'), list = $('hmList');
   var sendBtn = form.querySelector('[type=submit]');
 
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   /* ---------- 후기 쓰기 ---------- */
   var stars = [].slice.call(form.querySelectorAll('[name=star]'));
   var score = function () { var c = form.querySelector('[name=star]:checked'); return c ? +c.value : 0; };
-  var paint = function () { stars.forEach(function (s) { s.parentNode.classList.toggle('on', +s.value <= score()); }); };
-  var say = function (t) { err.textContent = t; err.hidden = !t; };
+  var paint = function () { stars.forEach(function (s) { s.parentNode.classList.toggle('on', +s.value <= score()); }); $('hmStarT').textContent = score() ? score() + '점' : '별을 눌러 주세요'; };
+  var picked = function (n) { var c = form.querySelector('[name=' + n + ']:checked'); return c ? c.value : ''; };
+  // 안내 글은 빠뜨린 칸 바로 아래에 보임
+  var say = function (t, at) {
+    var f = at && $(at).closest('.hm-f');
+    if (f) f.append(err); else form.insertBefore(err, sendBtn);
+    err.textContent = t; err.hidden = !t;
+    if (f) { $(at).focus({ preventScroll: true }); f.scrollIntoView({ block: 'center', behavior: calm ? 'instant' : 'smooth' }); }
+  };
   stars.forEach(function (s) { s.addEventListener('change', paint); });
+  // 가장 만족하시는 점은 3개까지
+  var goods = [].slice.call(form.querySelectorAll('[name=good]'));
+  var limit = function () { var full = goods.filter(function (g) { return g.checked; }).length >= 3; goods.forEach(function (g) { g.disabled = full && !g.checked; }); };
+  goods.forEach(function (g) { g.addEventListener('change', limit); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sendBtn.disabled) return;
     var bad = [
       [!score(), 'hmS1', '별점을 골라 주세요.'],
-      [!$('hmRel').value, 'hmRel', '어르신과의 관계를 골라 주세요.'],
-      [!$('hmTerm').value, 'hmTerm', '이용 기간을 골라 주세요.'],
+      [!picked('rel'), 'hmRel1', '어르신과의 관계를 골라 주세요.'],
+      [!picked('term'), 'hmTerm1', '이용 기간을 골라 주세요.'],
       [!$('hmName').value.trim(), 'hmName', '성함을 적어 주세요.'],
       [!$('hmText').value.trim(), 'hmText', '후기를 적어 주세요.'],
       [!$('hmOpen').checked, 'hmOpen', '홈페이지에 올려도 되는지 체크해 주세요.'],
       [!$('hmAgree').checked, 'hmAgree', '개인정보 수집 동의에 체크해 주세요.']
     ].filter(function (b) { return b[0]; })[0];
-    say(bad ? bad[2] : '');
-    if (bad) { $(bad[1]).focus(); return; }
+    if (bad) { say(bad[2], bad[1]); return; }
+    say('');
     sendBtn.disabled = true; sendBtn.textContent = '보내는 중입니다';
     fetch(API, { method: 'POST', body: JSON.stringify({
-      star: score(), rel: $('hmRel').value, term: $('hmTerm').value, name: $('hmName').value, text: $('hmText').value,
-      good: [].map.call(form.querySelectorAll('[name=good]:checked'), function (g) { return g.value; }), how: $('hmHow').value, wish: $('hmWish').value,
+      star: score(), rel: picked('rel'), term: picked('term'), name: $('hmName').value, text: $('hmText').value,
+      good: [].map.call(form.querySelectorAll('[name=good]:checked'), function (g) { return g.value; }), wish: $('hmWish').value,
       open: true, agree: true, site: $('hmSite').value
     }) }).then(function (r) { return r.json(); }).then(function (r) {
       if (!r.ok) throw new Error(r.why);
-      form.hidden = true; done.hidden = false; done.focus();
+      form.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center', behavior: 'instant' });
     }).catch(function () { say('보내지 못했습니다. 쓰신 글은 그대로 있으니 잠시 뒤 다시 눌러 주세요. 계속 안 되면 063-246-0360으로 전화 주세요.'); })
-      .then(function () { sendBtn.disabled = false; sendBtn.textContent = '후기 남기기'; });
+      .then(function () { sendBtn.disabled = false; sendBtn.textContent = '후기 보내기'; });
   });
   var openForm = function () { done.hidden = true; form.hidden = false; $('hmWrite').hidden = true; form.scrollIntoView({ behavior: 'instant' }); };
-  $('hmAgain').addEventListener('click', function () { form.reset(); paint(); openForm(); });
+  $('hmAgain').addEventListener('click', function () { form.reset(); paint(); limit(); openForm(); });
   $('hmWrite').addEventListener('click', openForm);
+
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { document.body.classList.toggle('hm-writing', e[0].isIntersecting); }).observe(form);
 
   /* ---------- 후기 보여 주기: 7초마다 하나씩 ----------
      손이나 마우스를 대면 멈추고, 손을 떼고 10초 뒤 다시 움직임. 화면 밖이거나 글 쓰는 중에도 멈춤 */
   var WAIT = 7000, REST = 10000;
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var playing = !calm, over = false, seen = false, restUntil = 0, next = 0;
   var step = function () { var c = list.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft || 1 : 1; };
   var atEnd = function () { return list.scrollLeft + list.clientWidth >= list.scrollWidth - 2; };
