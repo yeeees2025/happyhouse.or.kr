@@ -143,7 +143,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="css/hanmadi.css?v=5">
+<link rel="stylesheet" href="css/hanmadi.css?v=6">
 </head>
 <body>
 
@@ -509,7 +509,7 @@
         <div><label><input type="radio" name="term" id="hmTerm1" value="1년 미만"><span>1년 미만</span></label><label><input type="radio" name="term" id="hmTerm2" value="1년~3년"><span>1년~3년</span></label><label><input type="radio" name="term" id="hmTerm3" value="3년~5년"><span>3년~5년</span></label><label><input type="radio" name="term" id="hmTerm4" value="5년 이상"><span>5년 이상</span></label></div>
       </fieldset>
       <fieldset class="hm-f hm-pick hm-c2 hm-good">
-        <legend>가장 만족하시는 점 <small>3개까지</small></legend>
+        <legend>마음에 드시는 점 <small>3개까지</small></legend>
         <div><label><input type="checkbox" name="good" id="hmG1" value="친절하고 세심한 돌봄"><span>친절하고 세심한 돌봄</span></label><label><input type="checkbox" name="good" id="hmG2" value="식사와 간식"><span>식사와 간식</span></label><label><input type="checkbox" name="good" id="hmG3" value="건강관리와 진료"><span>건강관리와 진료</span></label><label><input type="checkbox" name="good" id="hmG4" value="프로그램과 활동"><span>프로그램과 활동</span></label><label><input type="checkbox" name="good" id="hmG5" value="깨끗한 시설"><span>깨끗한 시설</span></label><label><input type="checkbox" name="good" id="hmG6" value="정원과 산책"><span>정원과 산책</span></label><label><input type="checkbox" name="good" id="hmG7" value="연락과 소식 전달"><span>연락과 소식 전달</span></label><label><input type="checkbox" name="good" id="hmG8" value="부담 적은 비용"><span>부담 적은 비용</span></label></div>
       </fieldset>
       <div class="hm-f">
@@ -519,8 +519,11 @@
       </div>
       <div class="hm-f">
         <label for="hmText">후기</label>
-        <p class="hm-ask" id="hmAsk">만족하시는 점을 편하게 들려주세요.</p>
-        <textarea id="hmText" name="text" rows="8" maxlength="500" aria-describedby="hmAsk"></textarea>
+        <ul class="hm-ask" id="hmAsk">
+          <li>모시면서 가장 만족하시는 점은?</li>
+          <li>주변에 추천하신다면 그 이유는?</li>
+        </ul>
+        <textarea id="hmText" name="text" rows="4" maxlength="500" aria-describedby="hmAsk"></textarea>
       </div>
       <div class="hm-f">
         <label for="hmWish">행복의집에 하고 싶은 말 <small>저희만 봅니다</small></label>
@@ -529,7 +532,7 @@
       <div class="hm-f hm-agrees">
         <label class="hm-agree"><input type="checkbox" id="hmOpen"><span>후기를 홈페이지에 올려도 됩니다</span></label>
         <label class="hm-agree"><input type="checkbox" id="hmAgree"><span>개인정보 수집에 동의합니다</span></label>
-        <details class="hm-priv"><summary>개인정보 안내 보기</summary><p>모으는 것: 성함, 관계, 이용 기간, 별점, 만족하시는 점, 후기, 행복의집에 하고 싶은 말<br>쓰는 곳: 보호자 확인, 홈페이지 후기 게시, 돌봄과 운영 개선<br>홈페이지에 나오는 것: 성, 관계, 이용 기간, 별점, 후기<br>보관하는 곳: 구글 스프레드시트(미국 Google LLC)<br>보관: 후기를 내릴 때까지. 말씀하시면 바로 지웁니다.<br>동의하지 않으셔도 되지만 후기는 남기실 수 없습니다.</p></details>
+        <details class="hm-priv"><summary>개인정보 안내 보기</summary><p>모으는 것: 성함, 관계, 이용 기간, 별점, 마음에 드시는 점, 후기, 행복의집에 하고 싶은 말<br>쓰는 곳: 보호자 확인, 홈페이지 후기 게시, 돌봄과 운영 개선<br>홈페이지에 나오는 것: 성, 관계, 이용 기간, 별점, 후기<br>보관하는 곳: 구글 스프레드시트(미국 Google LLC)<br>보관: 후기를 내릴 때까지. 말씀하시면 바로 지웁니다.<br>동의하지 않으셔도 되지만 후기는 남기실 수 없습니다.</p></details>
       </div>
       <input class="hm-site" type="text" name="site" id="hmSite" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="hm-err" id="hmErr" role="alert" hidden></p>
@@ -654,6 +657,6 @@
 
 <script src="js/site.js?v=1222"></script>
 <script src="js/track.js" defer></script>
-<script src="js/hanmadi.js?v=5" defer></script>
+<script src="js/hanmadi.js?v=6" defer></script>
 </body>
 </html>

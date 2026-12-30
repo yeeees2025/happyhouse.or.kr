@@ -48,6 +48,8 @@
 .hm-pick input:disabled { cursor: default; }
 .hm-pick input:disabled + span { border-color: #dcd8d0; color: #8a8378; }
 .hm-ask { margin-bottom: 12px; }
+.hm-ask li { position: relative; margin-top: 4px; padding-left: 16px; }
+.hm-ask li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 .hm-form .hm-agree { display: flex; align-items: center; gap: 14px; min-height: 58px; margin: 0; font-size: 19px; font-weight: 450; cursor: pointer; }
 .hm-agree input { flex: none; width: 28px; height: 28px; margin: 0; accent-color: var(--call, #5E5752); }
 .hm-priv { font-size: 17px; color: var(--sub); }
