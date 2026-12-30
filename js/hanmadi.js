@@ -99,16 +99,24 @@
     who.append(el('b', '', r.who), ' · ' + r.rel + ' · ' + r.term + ' 이용');
     var s = el('i', 'hm-star', '★'.repeat(n) + '☆'.repeat(5 - n)); s.setAttribute('role', 'img'); s.setAttribute('aria-label', '별점 ' + n + '점');
     p.append(s, ' ', el('span', 'hm-ok', '✓ 보호자 확인'));
-    li.append(el('p', 'hm-body', r.text), who, p, el('p', 'hm-date', r.day));
+    li.append(el('p', 'hm-body cut', r.text), who, p, el('p', 'hm-date', r.day));
     if (r.reply) { var a = el('div', 'hm-reply'); a.append(el('b', '', '행복의집 답글'), r.reply); li.append(a); }
     return li;
+  };
+  var trim = function () { // 6줄을 넘는 후기에만 '이어서 읽기'를 붙임
+    [].forEach.call(list.querySelectorAll('.hm-body.cut'), function (t) {
+      if (!t.clientHeight || t.nextSibling.className === 'hm-full' || t.scrollHeight <= t.clientHeight + 4) return;
+      var b = el('button', 'hm-full', '이어서 읽기'); b.type = 'button';
+      b.addEventListener('click', function () { var c = t.classList.toggle('cut'); b.textContent = c ? '이어서 읽기' : '접기'; playing = c && !calm; draw(); });
+      t.after(b);
+    });
   };
   var count = 0, byLink = false;
   var show = function () {
     box.hidden = !(byLink || count >= SHOW_FROM);
     list.hidden = !count;
     $('hmTitle').hidden = !count; $('hmTitle0').hidden = !!count;
-    draw();
+    trim(); draw();
   };
   var link = function () { if (location.hash === '#write') { byLink = true; show(); openForm(); } };
   addEventListener('hashchange', link); addEventListener('load', link); show(); link();
