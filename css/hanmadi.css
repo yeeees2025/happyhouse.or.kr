@@ -5,8 +5,7 @@
 .hm-who b { font-weight: 600; color: var(--ink); }
 .hm-star { font-style: normal; color: #b07f1f; letter-spacing: 1px; white-space: nowrap; }
 .hm-ok { color: var(--gold-text); font-weight: 600; white-space: nowrap; }
-.hm-tags, .hm-date { font-size: 16px; color: var(--sub); }
-.hm-tags:empty { display: none; }
+.hm-date { font-size: 16px; color: var(--sub); }
 .hm-reply { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 17px; }
 .hm-reply b { display: block; font-weight: 600; }
 .hm-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
@@ -33,7 +32,7 @@
 .hm-pick, .hm-agree { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
 .hm-form input[type=radio], .hm-form input[type=checkbox] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--call, #5E5752); }
 .hm-form :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.hm-tip { font-size: 16px; color: var(--sub); }
+.hm-tip { font-size: 17px; color: var(--sub); }
 .hm-priv { font-size: 16px; color: var(--sub); }
 .hm-priv summary { padding: 8px 0 8px 34px; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 4px; }
 .hm-priv summary::-webkit-details-marker { display: none; }
@@ -41,12 +40,6 @@
 .hm-err { margin-top: 12px; color: #a3281c; font-weight: 600; }
 .hm-form button[type] { width: 100%; min-height: 52px; margin-top: 16px; border: 0; border-radius: 4px; background: var(--call, #5E5752); color: #fff; font: 600 18px var(--sans); cursor: pointer; }
 .hm-done h3 { margin-bottom: 8px; font: 800 28px/1.4 var(--serif); }
-.hm-good div { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.hm-good label { position: relative; cursor: pointer; }
-.hm-good label span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #a79f91; border-radius: 4px; font-size: 17px; }
-.hm-form .hm-good input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.hm-good input:checked + span { background: var(--call, #5E5752); border-color: var(--call, #5E5752); color: #fff; }
-.hm-good input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 860px) { .hm .hm-form { padding: 24px 20px; } }
 .hm-form p.hm-under { margin: -16px 0 24px; }
 /* 손으로 옆으로 넘기기 */
@@ -60,4 +53,21 @@
 .hm-nav span { min-width: 48px; text-align: center; }
 @media (max-width: 860px) { .hm-list { gap: 12px; } .hm-list li { flex-basis: 86%; } }
 .hm-nav .hm-play { width: auto; padding: 0 16px; font: 600 16px var(--sans); }
-@media (prefers-reduced-motion: reduce) { .hm-form input.hm-site { position: absolute; left: -9999px; width: 1px; height: 1px; padding: 0; }
+.hm-form input.hm-site { position: absolute; left: -9999px; width: 1px; height: 1px; padding: 0; }
+.hm-ask { margin: 0 0 14px; font-size: 18px; line-height: 1.55; color: var(--ink); }
+.hm-ask ul { margin: 6px 0 8px; }
+.hm-ask li { position: relative; margin-top: 4px; padding-left: 15px; }
+.hm-ask li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+/* 행복의집만 보는 질문 */
+.hm-in { margin: 4px 0 20px; padding: 18px 16px; background: var(--ivory); border-radius: 6px; }
+.hm-in textarea { margin-bottom: 0 !important; }
+.hm-in-t { margin-bottom: 18px; line-height: 1.5; }
+.hm-in-t b { display: block; font-weight: 600; }
+.hm-in-t span { font-size: 17px; color: var(--sub); }
+.hm-in > label { display: block; margin-bottom: 8px; font-weight: 600; }
+.hm-good div { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.hm-good label { position: relative; cursor: pointer; }
+.hm-good label span { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid #a79f91; border-radius: 4px; background: #fff; font-size: 17px; }
+.hm-form .hm-good input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.hm-good input:checked + span { background: var(--call, #5E5752); border-color: var(--call, #5E5752); color: #fff; }
+.hm-good input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }

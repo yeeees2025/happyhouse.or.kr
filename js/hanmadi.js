@@ -29,7 +29,7 @@
     sendBtn.disabled = true; sendBtn.textContent = '보내는 중입니다';
     fetch(API, { method: 'POST', body: JSON.stringify({
       star: score(), rel: $('hmRel').value, term: $('hmTerm').value, name: $('hmName').value, text: $('hmText').value,
-      good: [].map.call(form.querySelectorAll('[name=good]:checked'), function (g) { return g.value; }),
+      good: [].map.call(form.querySelectorAll('[name=good]:checked'), function (g) { return g.value; }), how: $('hmHow').value, wish: $('hmWish').value,
       open: true, agree: true, site: $('hmSite').value
     }) }).then(function (r) { return r.json(); }).then(function (r) {
       if (!r.ok) throw new Error(r.why);
@@ -85,7 +85,7 @@
     who.append(el('b', '', r.who), ' · ' + r.rel + ' · ' + r.term + ' 이용');
     var s = el('i', 'hm-star', '★'.repeat(n) + '☆'.repeat(5 - n)); s.setAttribute('role', 'img'); s.setAttribute('aria-label', '별점 ' + n + '점');
     p.append(s, ' ', el('span', 'hm-ok', '✓ 보호자 확인'));
-    li.append(el('p', 'hm-body', r.text), who, p, el('p', 'hm-tags', r.good), el('p', 'hm-date', r.day));
+    li.append(el('p', 'hm-body', r.text), who, p, el('p', 'hm-date', r.day));
     if (r.reply) { var a = el('div', 'hm-reply'); a.append(el('b', '', '행복의집 답글'), r.reply); li.append(a); }
     return li;
   };
